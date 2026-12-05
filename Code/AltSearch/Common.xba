@@ -51,8 +51,8 @@ function isDigit_(c as String) as Boolean
   isDigit_ = (instr(&quot;0123456789&quot;, c) &gt; 0)   &apos; TODO: use isNumeric() ?
 end function
 
-	&apos; the function try to find for parts all items of array FIND() in dependence of its parameters and parameters of searching from oDialog
-	&apos; it starts search from FROMcur, in potentially block defined by cursor BLOCKcur.
+	&apos; the function try to find for parts all items of array FIND() in dependence of its parameters and oDialog search parameters
+	&apos; it starts searching from FROMcur, in potentially block defined by cursor BLOCKcur.
 	&apos;&apos; lgrow, rgrow increase/decrease found area: for example -1/+1 the move of start or end of selection about one character to left/right
 	&apos;&apos; par - extend the area to start/end of current paragraph
 	&apos; returned value: 0 = found, found part saved in prCURS
@@ -76,11 +76,8 @@ sub FindNextInBlock(find(), fromCur, blockCur as object, fcount as boolean, mark
 	if ALTsearchPARAMS.word = 1 then HleDesc.SearchWords = true
 	if ALTsearchPARAMS.styl = 1 then HleDesc.SearchStyles = true
 	if ALTsearchPARAMS.reg = 1 then HleDesc.SearchRegularExpression = true
-	if find(0).atr = 1 then
-		HleDesc.ValueSearch = true &apos; = True searches the exact value prop; False searches only the occurrence of properties
-	else
-		HleDesc.ValueSearch = false
-	end if
+
+	HleDesc.ValueSearch = (find(0).atr = 1) &apos; = True searches the exact value prop; False searches only the occurrence of properties
 
 	if ubound(SRCHATR())&gt;=0 then
 		HleDesc.SearchAll = true
@@ -268,7 +265,7 @@ dalsi:
 
 chstylNalezen:
 
-		&apos; the search of words selected for Index inside the fond paragraph - .atr = 10 - any part of text of current style (also of anchor or field) is searched
+		&apos; the search of words selected for Index inside the found paragraph - .atr = 10 - any part of text of current style (also of anchor or field) is searched
 		if (not IsNull(Found)) and (find(0).atr = 10) then  &apos; the next isn&apos;t found - end
 			&apos; backward isn&apos;t supported
 			if ALTsearchPARAMS.zpet = 1 then
@@ -310,10 +307,9 @@ chstylNalezen:
 				Enum2 = TextElement.createEnumeration
 				While Enum2.hasMoreElements       &apos; loop over all paragraph portions
 					TextPortion = Enum2.nextElement
-
 					if find(0).cmd = &quot;&quot; then  &apos; search any index
-						If isObject(TextPortion.getstart.DocumentIndexMark) Then
 
+						If isobject(TextPortion.getstart.DocumentIndexMark) Then
 							rejstrikNalezen = true
 							&apos; if it is count regime then set for the next search and find next occurrence
 							&apos; so long while something is found
@@ -1087,10 +1083,10 @@ function getFindArray(byval find as string, skupiny as boolean) as  tFind
 
 	rem fix: bug #59 https://github.com/gitxpy/libreoffice-alt-search/issues/59
 	if 1 = instr(cmd,&quot;[::&quot;) then goto noReplace &apos;there is searching of [::SomeObject::]
-	
+
 preskocAtr:
     mapExpression(find)
-    
+
 
 noReplace:
 
@@ -1488,7 +1484,7 @@ sub addinMapExpression(byRef find as String) &apos; see Issue #128
 	const y$ = &quot;\x0020\x00A0\x2009\x202F&quot;
 	replaceC(find, &quot;\y&quot;, &quot;[&quot;&amp; y &amp;&quot;]&quot;)
 	replaceC(find, &quot;\Y&quot;, &quot;[&quot;&amp; y &amp; &quot;\x200A\x200B\x200C\x200D\x2060&quot;  &amp;&quot;]&quot;)
-	
+
 	const j$ = &quot;\x002D\x2010\x2011\x2012\x2013\x2014\x2212&quot;
 	replaceC(find, &quot;\j&quot;, &quot;[&quot;&amp; j &amp;&quot;]&quot;)
 	replaceC(find, &quot;\J&quot;, &quot;[&quot;&amp; j &amp; &quot;\x00AD]&quot;)
@@ -1728,10 +1724,10 @@ sub getIndexPicture(mode as integer, idx, rest1 as string) as long
 	rest = rest1
 	oTfr = ALTsearchDOC.GraphicObjects
 	names = oTfr.ElementNames &apos; array with the names of frames
-	
+
 	reverseArray(names) &apos;ALTsearchDOC.GraphicObjects =&gt; the items in .ElementNames are in reversed order than the items returned with .getByIndex() !
 	&apos;and I hope it is really reversed order and not some chaotic order !
-	
+
 	count = oTfr.count
 	if ALTsearchPARAMS.kcase=0 then bin = 1  &apos; bin=1 instr(,,bin) isn&apos;t case sensitive; BIN=0 is binary comparison
 
@@ -1817,7 +1813,7 @@ sub getIndexTextFrame(mode as integer, idx, rest as string) as long
 	names = oTFr.ElementNames &apos; array with the names of frames
 
 	reverseArray(names) &apos;fix: bug #59  https://github.com/gitxpy/libreoffice-alt-search/issues/59
-	
+
 	count = oTFr.count
 	if ALTsearchPARAMS.kcase=0 then bin = 1  &apos; bin=1 instr(,,bin) isn&apos;t case sensitive; BIN=0 is binary comparison
 
@@ -3635,7 +3631,7 @@ sub ReplaceC(byRef Source As String, Search As String, NewPart As String)
 	StartPos = 1
 	CurrentPos = 1
 	If Search = &quot;&quot; Then Exit sub
-		
+
 	Do While CurrentPos &lt;&gt; 0
 			CurrentPos = InStr(StartPos, Source, Search,0)  &apos; case sensitive!!!
 			If CurrentPos &lt;&gt; 0 Then
