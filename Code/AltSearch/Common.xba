@@ -2750,6 +2750,7 @@ end sub
 	&apos; x.emin/x.emax - min/max the count of empty paragraphs after searched string (if x.emax=-1 then any count)
 	&apos; admissible syntax: \p\p...\p  \p+ \p* \p{počet} \p{min,}  \p{min,max} \p{1}neco\p
 	&apos; for now not supported: neco\p{1}neco   (could be for example  x.mode = 4, x.txt1 2nd part of string)
+	&apos; TODO: not used. remove
 sub GetParFind0(find as string) as  tParFind
 	dim za, ko, i as integer
 	dim vysl as tParfind
@@ -2762,7 +2763,7 @@ sub GetParFind0(find as string) as  tParFind
 	i = instr(find,chr(13)) &apos;the position of 1st found paragraph
 	if i &gt; 0 then &apos; special operation for paragraphs \p
 		if i = 1 then  &apos; the paragraphs at the start
-			do while mid(find,i,1)=chr(13) &apos; continuous block of paragrpahs
+			do while mid(find,i,1)=chr(13) &apos; continuous block of paragraphs
 				i = i+1
 			loop  &apos; while it is 13
 			pom() = vyhodnotMetazn(find,i)
@@ -2816,7 +2817,7 @@ hledejkonec:
 		vysl.txt = right(vysl.txt,len(vysl.txt)-i-2)
 	end if
 
-	GetParFind = vysl
+	GetParFind0 = vysl
 end sub
 
 
