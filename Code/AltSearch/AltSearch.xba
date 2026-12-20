@@ -1185,7 +1185,7 @@ sub BtReplace
 
 	&apos; the block is really found
 	if ALTSlastFOUND&lt;&gt;0 then goto najdiDalsi
-	if ALTSlastFOUND&lt;&gt;0 then exit sub  &apos; no found, end
+	&apos; ???  if ALTSlastFOUND&lt;&gt;0 then exit sub  &apos; no found, end
 
 	loadParams(false) &apos; save, actualization of search options
 	addToHistory(0,1) &apos; &apos;add to history the F&amp;R expressions

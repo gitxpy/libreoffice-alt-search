@@ -209,7 +209,7 @@ Sub Bt_run(optional oEvt)
 			&apos; execute all commands of settings of parameter of search
 			with oDIAL.model
 				.Ch_case.state = 0  :  .Ch_case.enabled = true
-				.Ch_case.state = 0  :  .Ch_preservecap.enabled = true
+				.Ch_preservecap.state = 0 :  .Ch_preservecap.enabled = true
 				.Ch_word.state = 0  :  .Ch_word.enabled = true
 				.Ch_styl.state = 0  :  .Ch_styl.enabled = true
 				.Ch_reg.state = 0   :  .Ch_reg.enabled = true
